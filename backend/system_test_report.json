@@ -1,0 +1,122 @@
+{
+  "timestamp": "2025-09-24T18:02:10.618901",
+  "summary": {
+    "total_tests": 9,
+    "passed_tests": 7,
+    "success_rate": 77.77777777777779,
+    "system_health": "\u2705 GOOD - Minor issues detected"
+  },
+  "detailed_results": {
+    "Health Endpoint": {
+      "success": true,
+      "message": "API Healthy - Version 2.0.0",
+      "response_time": 2.032969,
+      "features": {
+        "attack_detection": true,
+        "ml_analysis": true,
+        "packet_capture": true,
+        "threat_intelligence": true
+      }
+    },
+    "Ml Models": {
+      "success": true,
+      "message": "ML Models: trained=True, normal_anomaly=True, suspicious_anomaly=True",
+      "training_data_size": 100,
+      "model_info": {
+        "is_trained": true,
+        "training_data_size": 100,
+        "feature_names": [
+          "packet_length",
+          "payload_size",
+          "is_tcp",
+          "is_udp",
+          "is_icmp",
+          "ttl",
+          "ip_length",
+          "source_port",
+          "dest_port",
+          "tcp_flags"
+        ],
+        "anomaly_threshold": -0.025964605969686562,
+        "mse_threshold": 1.818514261072702,
+        "models": [
+          "Isolation Forest",
+          "Autoencoder",
+          "One-Class SVM"
+        ]
+      }
+    },
+    "Packet Capture": {
+      "success": true,
+      "message": "Capture: 3 packets, 3 features extracted",
+      "packets_captured": 3,
+      "features_extracted": 3
+    },
+    "Dashboard Data": {
+      "success": true,
+      "message": "Dashboard endpoints: 4/4 working",
+      "endpoint_details": {
+        "/dashboard": {
+          "status_code": 200,
+          "response_time": 2.064539909362793,
+          "data_size": 464
+        },
+        "/stats": {
+          "status_code": 200,
+          "response_time": 2.043093681335449,
+          "data_size": 165
+        },
+        "/alerts": {
+          "status_code": 200,
+          "response_time": 2.067188024520874,
+          "data_size": 44
+        },
+        "/live-data": {
+          "status_code": 200,
+          "response_time": 2.0441246032714844,
+          "data_size": 103
+        }
+      }
+    },
+    "Real Time Features": {
+      "success": true,
+      "message": "Real-time: 0.0 pkts/sec, 0 anomalies",
+      "live_data_sample": {
+        "active_threats": 0,
+        "packets_second": 0.0,
+        "recent_anomalies": [],
+        "timestamp": "2025-09-24T18:01:46.983375"
+      }
+    },
+    "Alert System": {
+      "success": false,
+      "error": "cannot import name 'MimeText' from 'email.mime.text' (C:\\Program Files\\Python312\\Lib\\email\\mime\\text.py)"
+    },
+    "Security Scoring": {
+      "success": true,
+      "message": "Security scoring: 4 scenarios tested, scores range: 40-98",
+      "score_samples": [
+        98,
+        73,
+        55,
+        40
+      ]
+    },
+    "Network Topology": {
+      "success": true,
+      "message": "Network topology: 0 devices, health score: 100",
+      "network_health": {
+        "total_devices": 0,
+        "unknown_devices": 0,
+        "health_score": 100,
+        "devices": []
+      }
+    },
+    "Stress Performance": {
+      "success": false,
+      "message": "Performance: 0.5 requests/second",
+      "requests_made": 10,
+      "total_time": 21.361737966537476
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ANGELSUCCESS API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .test { margin: 10px 0; padding: 10px; border-left: 4px solid #007bff; }
+        .pass { border-color: #28a745; background: #f8fff9; }
+        .fail { border-color: #dc3545; background: #fff8f8; }
+        button { margin: 5px; padding: 10px 15px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 ANGELSUCCESS API Tests</h1>
+    
+    <div class="test" id="healthTest">
+        <h3>Health Check</h3>
+        <button onclick="testHealth()">Test /api/health</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test" id="dashboardTest">
+        <h3>Dashboard Data</h3>
+        <button onclick="testDashboard()">Test /api/dashboard</button>
+        <div id="dashboardResult"></div>
+    </div>
+
+    <script>
+        async function testHealth() {
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                const data = await response.json();
+                document.getElementById('healthResult').innerHTML = 
+                    `<div class="pass">✅ SUCCESS: ${data.status} - ${data.company}</div>`;
+            } catch (error) {
+                document.getElementById('healthResult').innerHTML = 
+                    `<div class="fail">❌ FAILED: ${error}</div>`;
+            }
+        }
+
+        async function testDashboard() {
+            try {
+                const response = await fetch('http://localhost:5000/api/dashboard');
+                const data = await response.json();
+                document.getElementById('dashboardResult').innerHTML = 
+                    `<div class="pass">✅ SUCCESS: Monitoring: ${data.monitoring_status}, Packets: ${data.stats.packets_captured}</div>`;
+            } catch (error) {
+                document.getElementById('dashboardResult').innerHTML = 
+                    `<div class="fail">❌ FAILED: ${error}</div>`;
+            }
+        }
+
+        // Auto-run tests when page loads
+        window.onload = function() {
+            testHealth();
+            setTimeout(testDashboard, 1000);
+        };
+    </script>
+</body>
+</html>
